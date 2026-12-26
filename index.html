@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<title>LotBound · Inspection planner</title>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1642c8"/><path d="M7 12 18 6 29 12 18 18Z M7 16 17 21 17 30 7 25Z" fill="white"/><path d="M20 21 29 16 29 25 20 30Z" fill="#cbff78"/></svg>LotBound</div>
+<div class="row"><span class="privacy" data-zh="本地计算 · 无需上传">Local calculation · No uploads</span><button id="lang" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+<div class="row intro">
+<div><h1 data-zh="来料抽检计划">Incoming inspection planner</h1>
+<p data-zh="为整批货物设定风险上限，比较一次和二次抽检的工作量。">Set risk limits for a lot and compare the workload of one or two draws.</p></div>
+<div class="row tools"><select id="case" aria-label="Example / 案例"></select>
+<button id="import" data-zh="导入 CSV">Import CSV</button><input id="file" type="file" hidden accept=".csv"></div></div>
+<div class="work">
+<section class="card setup">
+<div class="row"><h2 data-zh="检验条件">Design limits</h2><button id="reset" class="link" data-zh="还原">Reset</button></div>
+<div class="form">
+<label><span data-zh="批量">Lot size</span><input id="N"></label>
+<label><span data-zh="最多抽检件数">Draw cap</span><input id="cap"></label>
+</div>
+<p data-zh="假设每件只计一次，不放回等概率随机抽样。">Draw uniformly without replacement. Count each defective unit once.</p>
+<div class="condition"><h3 data-zh="良好批次">Good lot</h3><div class="form">
+<label><span data-zh="不合格件数 G">Defectives G</span><input id="G"></label>
+<label><span data-zh="误拒上限 %">Max reject %</span><input id="alpha"></label>
+</div></div>
+<div class="condition"><h3 data-zh="不良批次">Bad lot</h3><div class="form">
+<label><span data-zh="不合格件数 B">Defectives B</span><input id="B"></label>
+<label><span data-zh="误收上限 %">Max accept %</span><input id="beta"></label>
+</div></div>
+<button id="apply" class="primary" data-zh="优化计划">Optimise plan</button>
+<details><summary data-zh="范围与 CSV 格式">Limits and CSV format</summary>
+<p data-zh="批量 2 至 10000。0 ≤ G &lt; B ≤ 批量。最多抽检 1 至 160 件且不超过批量。风险 0 至 49.99%。CSV 的风险用基点表示，500 即 5%。">Lots of 2 to 10000. Use 0 ≤ G &lt; B ≤ lot size. Cap from 1 to 160, up to lot size. Risks 0 to 49.99%. Use basis points in CSV, so 500 means 5%.</p>
+<pre>N,G,B,alpha,beta,cap
+500,5,50,500,1000,60</pre></details>
+</section>
+<div id="feedback" role="status">Calculating…</div>
+<section id="plan" hidden>
+<div class="ticket">
+<div class="row"><span class="tag" data-zh="最小化最坏平均抽检量">MINIMAX PLAN</span><span class="tag" id="serial"></span></div>
+<div id="hero"></div>
+<div id="metrics"></div>
+<p id="trade"></p>
+</div>
+<div class="card simulator">
+<div class="row"><h2 data-zh="试算一次抽检">Try a sample</h2><button class="link" id="clear" data-zh="清空">Clear</button></div>
+<p id="instruction"></p>
+<div class="row pick"><label for="x" data-zh="首检不合格件数">First draw defectives</label><input id="x" type="number" min="0"></div>
+<p class="hint" data-zh="点击方块切换状态，或用方向键选择、空格键标记。">Mark a tile to toggle a defect, or use arrow keys and Space.</p><div id="tray" role="group" aria-label="Mark first draw defects / 标记首检不合格件"></div>
+<div id="second" class="row pick" hidden><label for="y" id="secondLabel"></label><input id="y" type="number" min="0"></div>
+<div id="decision" role="status"></div>
+</div></section>
+</div>
+<div id="analysis" hidden>
+<section id="chartBox" class="card chart">
+<div class="row"><h2 id="plotTitle"></h2>
+<div class="row tabs"><button id="work" data-zh="抽检量">Workload</button><button id="oc" data-zh="接收概率">Acceptance</button></div></div>
+<p id="peak"></p>
+<div id="legend"></div>
+<svg id="graph" role="img" aria-label="Expected sample size or acceptance by defective count / 各不合格件数对应的抽检量或接收概率"></svg>
+<div class="row scrub"><label for="D" data-zh="整批不合格件数">Defectives in lot</label><input id="D" type="range" min="0"><output for="D" id="cursor"></output>
+<label class="check"><input type="checkbox" id="full"><span data-zh="完整范围">Full range</span></label></div>
+<div id="readout" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2 data-zh="在相同风险上限下比较">Compare at the same limits</h2>
+<p data-zh="抽检量取所有批次组成中的最高平均值。风险为百分比，判定使用精确值。">Peak mean covers all possible lot compositions. Risk percentages are rounded. Checks use exact values.</p>
+<div id="matrix"></div>
+<p id="sourceNote" data-zh="欧盟计数规则只作历史对照，尚有均值等其他检查。优化方案仅供内部测算，不能据此认定合规。">The EU count rule is a historical comparison. Other checks include the mean contents. This tool explores internal plans and cannot establish compliance.</p>
+<details><summary data-zh="判定依据与精确分数">Decision rules and exact fractions</summary><div id="fractions"></div></details>
+</section>
+<section class="card row exports"><div><h2 data-zh="保存复核文件">Keep an audit trail</h2><p data-zh="工作单为英文。四份文件可用命令行复核。">English worksheet. Check all four files with the CLI.</p></div>
+<div class="row"><button id="spec" data-zh="输入 CSV">Input CSV</button><button id="audit" data-zh="结果 JSON">Audit JSON</button><button id="profiles" data-zh="曲线 CSV">Curves CSV</button><button id="sheet" data-zh="工作单 TXT">Worksheet TXT</button></div></section>
+</div>
+</main>
+<footer class="wrap"><a href="https://github.com/loaff123/lotbound" data-zh="源码与验证">Source and verification</a>
+<p>Count rules adapted from © European Union, 76/211/EEC, Annex II §2.2.1 (26 July 2019) · <a href="https://github.com/loaff123/lotbound/blob/main/DATA.md">Source and CC BY 4.0 licence</a></p></footer>
+<script type="module" src="app.mjs"></script></body></html>
