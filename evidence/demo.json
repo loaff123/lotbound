@@ -1,0 +1,61 @@
+{
+  "spec": {
+    "N": 500,
+    "G": 5,
+    "B": 50,
+    "alpha": 500,
+    "beta": 1000,
+    "cap": 60
+  },
+  "lower": 37,
+  "plans": {
+    "best": {
+      "n": 26,
+      "m": 14,
+      "l": 1,
+      "u": 1,
+      "c": 1,
+      "producerPct": "4.760713",
+      "consumerPct": "9.885661",
+      "maxMean": "31.393726",
+      "at": 19,
+      "meets": true
+    },
+    "single": {
+      "n": 37,
+      "m": 0,
+      "l": 2,
+      "u": 1,
+      "c": 1,
+      "producerPct": "4.626080",
+      "consumerPct": "9.485668",
+      "maxMean": "37.000000",
+      "at": 0,
+      "meets": true
+    },
+    "equal": {
+      "n": 27,
+      "m": 27,
+      "l": 1,
+      "u": 1,
+      "c": 2,
+      "producerPct": "2.923675",
+      "consumerPct": "8.886548",
+      "maxMean": "37.406450",
+      "at": 18,
+      "meets": true
+    },
+    "reference": {
+      "n": 30,
+      "m": 30,
+      "l": 2,
+      "u": 2,
+      "c": 4,
+      "producerPct": "0.181105",
+      "consumerPct": "26.431869",
+      "maxMean": "38.667684",
+      "at": 33,
+      "meets": false
+    }
+  }
+}

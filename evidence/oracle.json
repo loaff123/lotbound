@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "best_feasible": 832,
+    "candidates": 701890,
+    "double_optimum": 722,
+    "equal_feasible": 741,
+    "larger_plans": 9744,
+    "larger_reference_rows": 323136,
+    "masks": 1824084,
+    "positive_boundary_hits": 37,
+    "published_rows": 3805,
+    "single_feasible": 822,
+    "small_plans": 3107,
+    "small_rows": 30020
+  },
+  "rejected_controls": 11,
+  "seed": 237461,
+  "specifications": 972
+}

@@ -1,0 +1,49 @@
+{
+  "compositions_per_window": 501,
+  "doubles": 3964186,
+  "feasible": {
+    "double": 3331,
+    "equal_double": 25,
+    "single": 13
+  },
+  "singles": 1830,
+  "unique_peak_windows": 171,
+  "verified": {
+    "best": {
+      "at": 19,
+      "c": 1,
+      "consumerPct": "9.885661",
+      "l": 1,
+      "m": 14,
+      "maxMean": "31.393726",
+      "meets": true,
+      "n": 26,
+      "producerPct": "4.760713",
+      "u": 1
+    },
+    "equal": {
+      "at": 18,
+      "c": 2,
+      "consumerPct": "8.886548",
+      "l": 1,
+      "m": 27,
+      "maxMean": "37.406450",
+      "meets": true,
+      "n": 27,
+      "producerPct": "2.923675",
+      "u": 1
+    },
+    "single": {
+      "at": 0,
+      "c": 1,
+      "consumerPct": "9.485668",
+      "l": 2,
+      "m": 0,
+      "maxMean": "37.000000",
+      "meets": true,
+      "n": 37,
+      "producerPct": "4.626080",
+      "u": 1
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "env": [
+    "v24.22.3",
+    "linux",
+    "x64"
+  ],
+  "results": [
+    {
+      "s": {
+        "N": 100,
+        "G": 1,
+        "B": 10,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 60
+      },
+      "plan": {
+        "n": 23,
+        "m": 13,
+        "l": 1,
+        "u": 1,
+        "c": 1
+      },
+      "windows": 52,
+      "thresholds": 64,
+      "profiles": 4,
+      "solveMs": 5.734,
+      "totalMs": 15.6,
+      "peakKiB": 36052
+    },
+    {
+      "s": {
+        "N": 500,
+        "G": 5,
+        "B": 50,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 60
+      },
+      "plan": {
+        "n": 26,
+        "m": 14,
+        "l": 1,
+        "u": 1,
+        "c": 1
+      },
+      "windows": 348,
+      "thresholds": 172,
+      "profiles": 4,
+      "solveMs": 14.144,
+      "totalMs": 32.676,
+      "peakKiB": 41940
+    },
+    {
+      "s": {
+        "N": 3200,
+        "G": 32,
+        "B": 320,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 100
+      },
+      "plan": {
+        "n": 28,
+        "m": 24,
+        "l": 1,
+        "u": 1,
+        "c": 2
+      },
+      "windows": 219,
+      "thresholds": 305,
+      "profiles": 4,
+      "solveMs": 24.196,
+      "totalMs": 139.276,
+      "peakKiB": 60372
+    },
+    {
+      "s": {
+        "N": 3201,
+        "G": 32,
+        "B": 320,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 160
+      },
+      "plan": {
+        "n": 28,
+        "m": 24,
+        "l": 1,
+        "u": 1,
+        "c": 2
+      },
+      "windows": 219,
+      "thresholds": 305,
+      "profiles": 4,
+      "solveMs": 40.593,
+      "totalMs": 223.663,
+      "peakKiB": 83964
+    },
+    {
+      "s": {
+        "N": 10000,
+        "G": 100,
+        "B": 600,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 160
+      },
+      "plan": {
+        "n": 69,
+        "m": 50,
+        "l": 2,
+        "u": 2,
+        "c": 3
+      },
+      "windows": 621,
+      "thresholds": 967,
+      "profiles": 4,
+      "solveMs": 100.245,
+      "totalMs": 899.932,
+      "peakKiB": 139576
+    },
+    {
+      "s": {
+        "N": 10000,
+        "G": 2000,
+        "B": 3000,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 160
+      },
+      "plan": {
+        "n": 110,
+        "m": 50,
+        "l": 25,
+        "u": 31,
+        "c": 40
+      },
+      "windows": 677,
+      "thresholds": 881,
+      "profiles": 4,
+      "solveMs": 689.666,
+      "totalMs": 1358.737,
+      "peakKiB": 238132
+    },
+    {
+      "s": {
+        "N": 10000,
+        "G": 4000,
+        "B": 5300,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 160
+      },
+      "plan": {
+        "n": 72,
+        "m": 79,
+        "l": 32,
+        "u": 36,
+        "c": 71
+      },
+      "windows": 1951,
+      "thresholds": 7923,
+      "profiles": 4,
+      "solveMs": 526.484,
+      "totalMs": 964.414,
+      "peakKiB": 247732
+    },
+    {
+      "s": {
+        "N": 10000,
+        "G": 1,
+        "B": 2,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 160
+      },
+      "plan": null,
+      "windows": 0,
+      "thresholds": 0,
+      "profiles": 1,
+      "solveMs": 3.205,
+      "totalMs": 129.741,
+      "peakKiB": 247732
+    },
+    {
+      "s": {
+        "N": 10000,
+        "G": 0,
+        "B": 200,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 160
+      },
+      "plan": {
+        "n": 1,
+        "m": 113,
+        "l": 0,
+        "u": 0,
+        "c": 0
+      },
+      "windows": 3418,
+      "thresholds": 9576,
+      "profiles": 4,
+      "solveMs": 302.903,
+      "totalMs": 643.892,
+      "peakKiB": 254804
+    },
+    {
+      "s": {
+        "N": 10000,
+        "G": 9800,
+        "B": 9990,
+        "alpha": 500,
+        "beta": 1000,
+        "cap": 160
+      },
+      "plan": null,
+      "windows": 0,
+      "thresholds": 0,
+      "profiles": 1,
+      "solveMs": 4.411,
+      "totalMs": 124.581,
+      "peakKiB": 259028
+    },
+    {
+      "s": {
+        "N": 10000,
+        "G": 900,
+        "B": 2100,
+        "alpha": 100,
+        "beta": 100,
+        "cap": 160
+      },
+      "plan": null,
+      "windows": 0,
+      "thresholds": 0,
+      "profiles": 1,
+      "solveMs": 5.756,
+      "totalMs": 138.971,
+      "peakKiB": 266708
+    },
+    {
+      "s": {
+        "N": 10000,
+        "G": 5000,
+        "B": 5100,
+        "alpha": 4500,
+        "beta": 4500,
+        "cap": 160
+      },
+      "plan": {
+        "n": 113,
+        "m": 46,
+        "l": 52,
+        "u": 60,
+        "c": 80
+      },
+      "windows": 67309,
+      "thresholds": 312641,
+      "profiles": 2,
+      "solveMs": 1899.7,
+      "totalMs": 2168.164,
+      "peakKiB": 285700
+    }
+  ]
+}
