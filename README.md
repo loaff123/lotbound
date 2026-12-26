@@ -1,5 +1,7 @@
 # LotBound
 
+[Open the inspection planner · 在线体验](https://loaff123.github.io/lotbound/)
+
 A 500-unit delivery needs 37 inspections under the smallest feasible single draw. A two-stage plan brings the highest **expected** workload down to **31.39** inspections. Keep room for **40** on an individual delivery.
 
 LotBound finds that trade-off for a finite lot sampled without replacement. Give it two quality levels, two risk limits and a hard cap on inspections. It searches single and double sampling plans and finds the one with the lowest peak average workload over **every possible number of defective units**. All comparisons use exact integers.
